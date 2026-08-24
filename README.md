@@ -2,6 +2,9 @@
 
 An AI-based resume analysis system built using Python, Flask and Natural Language Processing.
 
+# Direct link
+https://ai-based-resume-analyzer-kixv.onrender.com/
+
 ## Features
 
 - PDF resume upload
