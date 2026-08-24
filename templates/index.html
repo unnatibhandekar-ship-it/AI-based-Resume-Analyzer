@@ -2,8 +2,13 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>AI Resume Analyzer</title>
 
@@ -11,76 +16,341 @@
         rel="stylesheet"
         href="{{ url_for('static', filename='style.css') }}"
     >
+
 </head>
 
 <body>
 
-    <div class="container">
+    <!-- Navigation -->
 
-        <div class="hero">
+    <nav class="navbar">
 
-            <h1>AI Resume Analyzer</h1>
+        <div class="nav-container">
+
+            <div class="logo">
+                <span class="logo-icon">AI</span>
+                Resume Analyzer
+            </div>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero-section">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🤖 AI-Powered Resume Analysis
+            </div>
+
+            <h1>
+                Make Your Resume
+                <span>Job-Ready</span>
+            </h1>
 
             <p>
-                Analyze your resume and compare it with a job description.
+                Upload your resume and compare it with a job description
+                to discover your strengths, missing skills and compatibility.
             </p>
 
         </div>
 
+    </section>
+
+
+    <!-- Main Application -->
+
+    <main class="main-container">
+
         {% if error %}
 
-        <div class="error">
-            {{ error }}
+        <div class="error-message">
+            ⚠️ {{ error }}
         </div>
 
         {% endif %}
+
 
         <form
             action="/"
             method="POST"
             enctype="multipart/form-data"
+            id="resumeForm"
         >
 
-            <div class="card">
+            <!-- Resume Upload -->
 
-                <h2>Upload Resume</h2>
+            <div class="upload-card">
 
-                <input
-                    type="file"
-                    name="resume"
-                    accept=".pdf,.docx"
-                    required
+                <div class="card-heading">
+
+                    <div class="heading-icon">
+                        📄
+                    </div>
+
+                    <div>
+                        <h2>Upload Your Resume</h2>
+
+                        <p>
+                            Upload your latest resume for analysis
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <label
+                    for="resume"
+                    class="upload-area"
+                    id="uploadArea"
                 >
 
-                <p class="help">
-                    Supported formats: PDF and DOCX
+                    <div class="upload-icon">
+                        ☁️
+                    </div>
+
+                    <h3>
+                        Choose your resume
+                    </h3>
+
+                    <p>
+                        Click here to browse your files
+                    </p>
+
+                    <span class="file-types">
+                        PDF or DOCX • Maximum 5 MB
+                    </span>
+
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.docx"
+                        required
+                    >
+
+                </label>
+
+                <div
+                    id="fileName"
+                    class="selected-file"
+                ></div>
+
+            </div>
+
+
+            <!-- Job Description -->
+
+            <div class="upload-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon">
+                        💼
+                    </div>
+
+                    <div>
+                        <h2>Job Description</h2>
+
+                        <p>
+                            Paste the job description you want to target
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <textarea
+                    id="job_description"
+                    name="job_description"
+                    placeholder="Example:
+
+We are looking for a Python Developer with experience in Flask, SQL, HTML, CSS, JavaScript and Git..."
+                    required
+                ></textarea>
+
+
+                <div class="character-count">
+                    <span id="charCount">0</span> characters
+                </div>
+
+            </div>
+
+
+            <!-- Analyze Button -->
+
+            <button
+                type="submit"
+                class="analyze-button"
+                id="analyzeButton"
+            >
+
+                <span id="buttonText">
+                    🔍 Analyze My Resume
+                </span>
+
+                <span
+                    id="loadingText"
+                    class="loading-text"
+                >
+                    ⏳ Analyzing Resume...
+                </span>
+
+            </button>
+
+        </form>
+
+    </main>
+
+
+    <!-- Features -->
+
+    <section
+        class="features-section"
+        id="features"
+    >
+
+        <div class="section-title">
+
+            <span>WHY USE IT?</span>
+
+            <h2>
+                Smart Resume Analysis
+            </h2>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Match Score
+                </h3>
+
+                <p>
+                    Get a percentage showing how closely your resume
+                    matches the target job.
                 </p>
 
             </div>
 
 
-            <div class="card">
+            <div class="feature-card">
 
-                <h2>Job Description</h2>
+                <div class="feature-icon">
+                    🎯
+                </div>
 
-                <textarea
-                    name="job_description"
-                    placeholder="Paste the job description here..."
-                    required
-                ></textarea>
+                <h3>
+                    Skill Detection
+                </h3>
+
+                <p>
+                    Identify relevant skills present in your resume
+                    and the skills you may be missing.
+                </p>
 
             </div>
 
 
-            <button type="submit">
-                Analyze Resume
-            </button>
+            <div class="feature-card">
 
-        </form>
+                <div class="feature-icon">
+                    💡
+                </div>
 
-    </div>
+                <h3>
+                    Smart Suggestions
+                </h3>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+                <p>
+                    Receive practical suggestions for improving
+                    your resume.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About -->
+
+    <section
+        class="about-section"
+        id="about"
+    >
+
+        <h2>
+            How It Works
+        </h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <span>01</span>
+                <h3>Upload</h3>
+                <p>Upload your PDF or DOCX resume.</p>
+            </div>
+
+            <div class="step">
+                <span>02</span>
+                <h3>Compare</h3>
+                <p>Enter the job description.</p>
+            </div>
+
+            <div class="step">
+                <span>03</span>
+                <h3>Analyze</h3>
+                <p>Our NLP system analyzes the content.</p>
+            </div>
+
+            <div class="step">
+                <span>04</span>
+                <h3>Improve</h3>
+                <p>Use the results to improve your resume.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 AI Resume Analyzer
+        </p>
+
+        <p>
+            Built with Python • Flask • NLP
+        </p>
+
+    </footer>
+
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
 
 </body>
 
