@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Resume Analysis Result</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="hero">
+
+        <h1>Resume Analysis Result</h1>
+
+        <p>AI-powered resume and job compatibility analysis</p>
+
+    </div>
+
+
+    <div class="score-card">
+
+        <h2>Resume Match Score</h2>
+
+        <div class="score">
+            {{ analysis.match_score }}%
+        </div>
+
+    </div>
+
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h2>Matching Skills</h2>
+
+            {% if analysis.matching_skills %}
+
+                <ul class="skill-list">
+
+                    {% for skill in analysis.matching_skills %}
+
+                    <li class="match">
+                        ✓ {{ skill|title }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p>No matching skills were detected.</p>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Missing Skills</h2>
+
+            {% if analysis.missing_skills %}
+
+                <ul class="skill-list">
+
+                    {% for skill in analysis.missing_skills %}
+
+                    <li class="missing">
+                        ✗ {{ skill|title }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p>No major missing skills were detected.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Detected Resume Skills</h2>
+
+        {% if analysis.resume_skills %}
+
+            <div class="tags">
+
+                {% for skill in analysis.resume_skills %}
+
+                    <span>{{ skill|title }}</span>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>No predefined skills were detected.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>AI Suggestions</h2>
+
+        <ul>
+
+            {% for suggestion in analysis.suggestions %}
+
+                <li>{{ suggestion }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+
+    <a
+        href="/"
+        class="back-button"
+    >
+        Analyze Another Resume
+    </a>
+
+</div>
+
+</body>
+
+</html>
